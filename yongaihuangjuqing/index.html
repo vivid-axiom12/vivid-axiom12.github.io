@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai黄剧情_AI互动黄剧情创作平台_AI黄剧情剧情与角色体验</title>
+<meta name="description" content="ai黄剧情专注AI互动黄剧情创作与体验，提供黄剧情脚本设计、角色对白生成与沉浸式分支剧情工具，助你轻松打造引人入胜的ai黄剧情内容。">
+<meta name="keywords" content="ai黄剧情,AI互动黄剧情,黄剧情脚本,AI剧情创作">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="ai黄剧情_AI互动黄剧情创作平台">
+<meta property="og:description" content="ai黄剧情：AI驱动的互动黄剧情创作与体验平台，支持脚本生成、角色对白与多分支剧情。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#c2185b;
+  --brand-2:#7b1fa2;
+  --brand-soft:#fbe4ee;
+  --ink:#241b2f;
+  --ink-2:#4a4058;
+  --muted:#7a718a;
+  --line:#e6dced;
+  --bg:#fdf8fb;
+  --card:#ffffff;
+  --accent:#ff8a3d;
+  --shadow:0 10px 30px rgba(123,31,162,.12);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+p{margin:0 0 1em}
+.container{width:min(1180px,92vw);margin-inline:auto}
+
+/* ---------- 顶部 ---------- */
+.topbar{
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  color:#fff;font-size:.82rem;letter-spacing:.02em;
+}
+.topbar .container{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;flex-wrap:wrap}
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.18rem;letter-spacing:.01em}
+.logo .dot{
+  width:2.1rem;height:2.1rem;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;
+  box-shadow:0 6px 16px rgba(194,24,91,.28);
+}
+.logo span.brandname{background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links{display:flex;gap:.25rem;align-items:center;list-style:none;margin:0;padding:0}
+.nav-links a{
+  display:inline-block;padding:.5rem .85rem;border-radius:999px;font-size:.95rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand);outline:none}
+.nav-links a[aria-current="true"]{background:var(--brand);color:#fff}
+.nav-tools{display:flex;align-items:center;gap:.6rem}
+.search{
+  display:flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.3rem .35rem .3rem .85rem;box-shadow:0 2px 8px rgba(123,31,162,.06);
+}
+.search input{
+  border:0;outline:none;font-size:.9rem;width:10.5rem;background:transparent;color:var(--ink);
+}
+.search button{
+  border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;
+  border-radius:999px;padding:.35rem .9rem;font-size:.85rem;transition:transform .15s ease;
+}
+.search button:hover{transform:translateY(-1px)}
+.burger{
+  display:none;width:2.6rem;height:2.6rem;border-radius:12px;border:1px solid var(--line);background:#fff;
+  align-items:center;justify-content:center;flex-direction:column;gap:.28rem;
+}
+.burger i{display:block;width:1.15rem;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% 12%,rgba(123,31,162,.20),transparent 60%),
+    radial-gradient(700px 380px at 6% 90%,rgba(194,24,91,.18),transparent 62%),
+    linear-gradient(180deg,#fff 0%,#fdf8fb 100%);
+  padding:3.4rem 0 3rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;
+  color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:.32rem .85rem;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3.05rem);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.06rem;color:var(--ink-2);max-width:34em}
+.hero-cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.78rem 1.5rem;
+  font-weight:700;font-size:.95rem;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px rgba(194,24,91,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(194,24,91,.32)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:#f0cfe0}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px)}
+.stats{display:flex;gap:1.6rem;margin-top:1.9rem;flex-wrap:wrap}
+.stats div strong{display:block;font-size:1.5rem;background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats div span{font-size:.82rem;color:var(--muted)}
+.hero-art{position:relative}
+.hero-art img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;object-fit:cover;aspect-ratio:4/3}
+.hero-badge{
+  position:absolute;bottom:-1.1rem;left:1.2rem;background:#fff;border-radius:14px;padding:.7rem 1rem;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:.6rem;font-size:.86rem;border:1px solid var(--line);
+}
+.hero-badge .pulse{width:.6rem;height:.6rem;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+
+/* ---------- 通用 section ---------- */
+section{padding:3.4rem 0}
+.sec-head{max-width:44rem;margin-bottom:2rem}
+.sec-head .kicker{font-size:.8rem;font-weight:700;letter-spacing:.1em;color:var(--brand-2);text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-top:.35rem}
+.sec-head p{color:var(--ink-2);margin-bottom:0}
+.alt{background:linear-gradient(180deg,#fff,#fdf8fb)}
+
+/* ---------- 功能卡片 ---------- */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#edc6dc}
+.card .ico{
+  width:2.8rem;height:2.8rem;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;
+  background:linear-gradient(135deg,var(--brand-soft),#efe4fb);margin-bottom:.9rem;
+}
+.card h3{font-size:1.08rem;margin-bottom:.45rem}
+.card p{font-size:.94rem;color:var(--ink-2);margin-bottom:0}
+
+/* ---------- 筛选 + 文章卡片 ---------- */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:.42rem 1.05rem;
+  font-size:.88rem;transition:.2s;
+}
+.chip:hover{border-color:#eab8d2;color:var(--brand)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(194,24,91,.22)}
+.filter-note{font-size:.86rem;color:var(--muted);margin-bottom:1rem;min-height:1.4em}
+.article-grid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.article{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s ease,box-shadow .22s ease;
+}
+.article:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.article .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#f6eef9}
+.article .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.article:hover .thumb img{transform:scale(1.06)}
+.article .tag{
+  position:absolute;top:.8rem;left:.8rem;background:rgba(36,27,47,.78);color:#fff;font-size:.75rem;
+  padding:.22rem .7rem;border-radius:999px;backdrop-filter:blur(4px);
+}
+.article .body{padding:1.15rem 1.25rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.article h3{font-size:1.06rem;margin-bottom:.5rem}
+.article p{font-size:.92rem;color:var(--ink-2);flex:1}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.9rem;font-size:.82rem;color:var(--muted)}
+.actions{display:flex;gap:.45rem}
+.act{
+  display:inline-flex;align-items:center;gap:.28rem;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.28rem .7rem;font-size:.8rem;transition:.18s;
+}
+.act:hover{border-color:#eab8d2;color:var(--brand);background:var(--brand-soft)}
+.act.liked{background:#ffe7f0;border-color:#f4b3cd;color:var(--brand)}
+.act.saved{background:#ede6fb;border-color:#cdb8f0;color:var(--brand-2)}
+.act .num{font-variant-numeric:tabular-nums}
+
+/* ---------- 步骤 ---------- */
+.steps{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:step}
+.step{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.4rem 1.4rem;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  position:absolute;top:-.9rem;left:1.3rem;width:2.4rem;height:2.4rem;border-radius:12px;
+  display:grid;place-items:center;font-size:.9rem;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 8px 18px rgba(123,31,162,.24);
+}
+.step h3{font-size:1.02rem;margin-top:.5rem}
+.step p{font-size:.92rem;color:var(--ink-2);margin-bottom:0}
+
+/* ---------- 场景展示 ---------- */
+.showcase{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.show{
+  border-radius:var(--radius);overflow:hidden;position:relative;border:1px solid var(--line);background:#fff;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.show:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.show img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.show .cap{padding:1.1rem 1.2rem 1.3rem}
+.show .cap h3{font-size:1.02rem;margin-bottom:.4rem}
+.show .cap p{font-size:.9rem;color:var(--ink-2);margin-bottom:0}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:.75rem}
+.qa{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.qa button{
+  width:100%;text-align:left;background:transparent;border:0;padding:1.05rem 3rem 1.05rem 1.2rem;
+  font-weight:700;font-size:.98rem;color:var(--ink);position:relative;transition:background .2s;
+}
+.qa button:hover{background:var(--brand-soft)}
+.qa button::after{
+  content:"+";position:absolute;right:1.15rem;top:50%;transform:translateY(-50%);
+  font-size:1.25rem;font-weight:400;color:var(--brand);transition:transform .25s;
+}
+.qa.open button::after{transform:translateY(-50%) rotate(45deg)}
+.qa .panel{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.qa .panel p{padding:0 1.2rem 1.1rem;margin:0;font-size:.93rem;color:var(--ink-2)}
+
+/* ---------- 订阅 / CTA ---------- */
+.cta-band{
+  border-radius:24px;padding:2.6rem 2rem;text-align:center;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#7b1fa2,#c2185b 60%,#ff8a3d 130%);
+}
+.cta-band h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+.cta-band p{color:rgba(255,255,255,.9);max-width:40rem;margin-inline:auto}
+.subscribe{display:flex;gap:.6rem;justify-content:center;margin-top:1.3rem;flex-wrap:wrap}
+.subscribe input{
+  border:0;border-radius:999px;padding:.8rem 1.2rem;min-width:min(320px,80vw);font-size:.95rem;outline:none;
+}
+.subscribe .btn-primary{background:#fff;color:var(--brand);box-shadow:none}
+.subscribe .btn-primary:hover{background:#fdf8fb}
+.form-msg{font-size:.88rem;margin-top:.8rem;min-height:1.3em;color:#fff}
+
+/* ---------- 页脚 ---------- */
+footer.site{
+  background:#241b2f;color:#c9bfd8;padding:3rem 0 1.6rem;margin-top:1rem;
+}
+.foot-grid{display:grid;gap:2rem;grid-template-columns:1.4fr 1fr 1fr 1fr}
+footer.site h4{color:#fff;font-size:.95rem;margin-bottom:.9rem}
+footer.site ul{list-style:none;margin:0;padding:0;font-size:.9rem;display:grid;gap:.5rem}
+footer.site a:hover{color:#ffb3d3}
+.foot-brand p{font-size:.9rem;max-width:26rem}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.84rem;color:#9b90ad;
+}
+
+/* ---------- 回到顶部 & Toast ---------- */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;border:0;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(123,31,162,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);z-index:80;
+  background:rgba(36,27,47,.94);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:80vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-art{order:-1}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .search input{width:8rem}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem .8rem 1rem;gap:.2rem;
+    max-height:0;overflow:hidden;opacity:0;pointer-events:none;transition:max-height .3s ease,opacity .25s ease;
+    box-shadow:0 12px 24px rgba(123,31,162,.1);
+  }
+  .nav-links.open{max-height:26rem;opacity:1;pointer-events:auto}
+  .nav-links a{padding:.7rem .9rem;border-radius:12px}
+  .search{display:none}
+  section{padding:2.6rem 0}
+  .stats{gap:1.1rem}
+  .foot-grid{grid-template-columns:1fr}
+  .topbar .container{font-size:.78rem}
+  .hero{padding:2.4rem 0 2.2rem}
+}
+@media (max-width:480px){
+  body{font-size:.96rem}
+  .cta-band{padding:2rem 1.1rem;border-radius:18px}
+  .article .body{padding:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+:focus-visible{outline:3px solid #b76ee0;outline-offset:2px;border-radius:6px}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>ai黄剧情 · 沉浸式互动剧情创作与体验</span>
+    <span>内容更新至 2026 年 12 月</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="container nav">
+    <a class="logo" href="#top" aria-label="ai黄剧情 首页">
+      <span class="dot">AI</span>
+      <span class="brandname">ai黄剧情</span>
+    </a>
+
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#top" aria-current="true">首页</a></li>
+        <li><a href="#features">核心能力</a></li>
+        <li><a href="#recipes">剧情案例</a></li>
+        <li><a href="#flow">创作流程</a></li>
+        <li><a href="#scenes">场景体验</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-tools">
+      <div class="search" role="search">
+        <label class="sr-only" for="q" style="position:absolute;left:-9999px">搜索剧情</label>
+        <input id="q" type="search" placeholder="搜索剧情关键词" autocomplete="off">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+      <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">AI 互动剧情引擎</span>
+        <h1 id="heroTitle">用 <em>ai黄剧情</em>，把一段情节写成可交互的人生片段</h1>
+        <p class="lead">ai黄剧情是一款面向剧情创作者的 AI 工作台：只要给出人物关系、情绪基调和关键转折，系统就能生成完整对白、分支选项与结局走向，让每一段黄剧情都拥有可被推演的张力与节奏。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#recipes">查看剧情案例</a>
+          <a class="btn btn-ghost" href="#flow">了解创作流程</a>
+        </div>
+        <div class="stats">
+          <div><strong>18.6 万</strong><span>已生成剧情片段</span></div>
+          <div><strong>4.7 万</strong><span>在线创作者</span></div>
+          <div><strong>96%</strong><span>对白自然度好评</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80" alt="创作者在暖光书桌前使用 ai黄剧情 工作台推演角色对白与分支结局" width="900" height="675" loading="eager">
+        <div class="hero-badge"><span class="pulse" aria-hidden="true"></span><span>剧情引擎运行中 · 平均 6 秒出稿</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心能力 -->
+  <section id="features" class="alt" aria-labelledby="featTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Core Features</span>
+        <h2 id="featTitle">ai黄剧情 的四项核心能力</h2>
+        <p>围绕剧情创作的真实痛点，我们把人物设定、对白生成、分支推演和节奏评估拆成独立模块，让创作过程既能快速起稿，也能反复打磨。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">🎭</div>
+          <h3>人物关系建模</h3>
+          <p>输入姓名、身份、性格标签与彼此之间的情感倾向，ai黄剧情 会自动补全人物动机与说话习惯，让每个角色在整段剧情中保持语气一致，不易出现前后割裂。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">💬</div>
+          <h3>对白张力生成</h3>
+          <p>支持「试探、拉扯、摊牌、和解」等情绪层级调节。系统会为同一段情境生成多组语气不同的对白版本，便于创作者挑选最贴合角色关系的那一版。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🌿</div>
+          <h3>多分支剧情推演</h3>
+          <p>每个关键节点可展开两到四条分支，ai黄剧情 会同步推演各分支的后续走向与情绪曲线，帮助你在动笔前就看清整段黄剧情的收束方式。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📈</div>
+          <h3>节奏与情绪评估</h3>
+          <p>生成完成后，系统会给出一份情绪起伏报告，标示拖沓段落、信息重复处和情绪峰值位置，让黄剧情脚本的结构更有层次。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🧩</div>
+          <h3>场景素材联动</h3>
+          <p>剧情节点可关联场景描述、镜头提示与氛围关键词，ai黄剧情 会把这些要素整理成统一的场景清单，方便后续配音、配图或舞台化改编。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🛡️</div>
+          <h3>内容边界与审核</h3>
+          <p>平台内置分级提示与合规检查，帮助创作者在保持剧情张力的同时守住内容边界，让 ai黄剧情 作品可以更放心地对外发布与交流。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 剧情案例 -->
+  <section id="recipes" aria-labelledby="recipeTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Story Cases</span>
+        <h2 id="recipeTitle">近期 ai黄剧情 热门剧情案例</h2>
+        <p>下面这些黄剧情案例均由 ai黄剧情 工作台生成初稿后人工润色。你可以按题材筛选，也可以直接在搜索框里输入关键词查找相近案例。</p>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="剧情题材筛选">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="都市" aria-pressed="false">都市</button>
+        <button class="chip" type="button" data-filter="悬疑" aria-pressed="false">悬疑</button>
+        <button class="chip" type="button" data-filter="校园" aria-pressed="false">校园</button>
+        <button class="chip" type="button" data-filter="古风" aria-pressed="false">古风</button>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">当前展示全部 6 个剧情案例</p>
+
+      <div class="article-grid" id="articleGrid">
+
+        <article class="article" data-cat="都市">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=80" alt="都市夜色中两位主角在天台对话的 ai黄剧情 场景" width="700" height="438" loading="lazy">
+            <span class="tag">都市</span>
+          </div>
+          <div class="body">
+            <h3>《天台的最后一通电话》</h3>
+            <p>两位相识七年的合作者，在项目停摆的夜晚同时爬上同一栋楼的天台。ai黄剧情 用三段递进对白，把试探、争执与坦白压缩在二十分钟里，留下三个情绪完全不同的结局分支。</p>
+            <div class="meta">
+              <span>剧情案例 · 约 1800 字</span>
+              <div class="actions">
+                <button class="act like" type="button" data-count="128">♥ <span class="num">128</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-cat="悬疑">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1509909756405-be0199881695?auto=format&fit=crop&w=700&q=80" alt="雨夜街角的复古电话亭与悬疑 ai黄剧情 环境氛围" width="700" height="438" loading="lazy">
+            <span class="tag">悬疑</span>
+          </div>
+          <div class="body">
+            <h3>《第三位目击者》</h3>
+            <p>一段凌晨两点的监控录像里，出现了本不该出现的人。ai黄剧情 通过角色记忆偏差的设定，让同一件事在三人嘴里呈现出三个版本，观众需要自己拼出真正的黄剧情真相。</p>
+            <div class="meta">
+              <span>剧情案例 · 约 2100 字</span>
+              <div class="actions">
+                <button class="act like" type="button" data-count="96">♥ <span class="num">96</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-cat="校园">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=700&q=80" alt="阳光教室里的课桌与笔记，校园题材 ai黄剧情 场景" width="700" height="438" loading="lazy">
+            <span class="tag">校园</span>
+          </div>
+          <div class="body">
+            <h3>《借你半页笔记》</h3>
+            <p>转学生与班长因为一本记满批注的笔记相识，从最初的客气疏离，到考试周深夜的互相打气。ai黄剧情 在这条黄剧情线上加入了时间倒叙结构，让结尾的回信更有分量。</p>
+            <div class="meta">
+              <span>剧情案例 · 约 1600 字</span>
+              <div class="actions">
+                <button class="act like" type="button" data-count="154">♥ <span class="num">154</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-cat="古风">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1533050487297-09b450131914?auto=format&fit=crop&w=700&q=80" alt="木楼檐角与灯笼，古风题材 ai黄剧情 取景场景" width="700" height="438" loading="lazy">
+            <span class="tag">古风</span>
+          </div>
+          <div class="body">
+            <h3>《灯市七日》</h3>
+            <p>以灯会为限定时长，两位旧识需要在七天内说完七年前没说完的话。ai黄剧情 为每一晚设计了一段环境描写与一句关键台词，情绪克制，留白充足。</p>
+            <div class="meta">
+              <span>剧情案例 · 约 1950 字</span>
+              <div class="actions">
+                <button class="act like" type="button" data-count="83">♥ <span class="num">83</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-cat="都市">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&w=700&q=80" alt="便利店内暖光下的货架与收银台，都市 ai黄剧情 场景" width="700" height="438" loading="lazy">
+            <span class="tag">都市</span>
+          </div>
+          <div class="body">
+            <h3>《值夜班的两个人》</h3>
+            <p>深夜便利店里，一位复习的考生和一位准备离职的店长聊了整整四个小时。ai黄剧情 用大量日常对话堆出真实感，最后以一张便利贴收尾，是不少用户收藏最多的黄剧情短篇。</p>
+            <div class="meta">
+              <span>剧情案例 · 约 1500 字</span>
+              <div class="actions">
+                <button class="act like" type="button" data-count="171">♥ <span class="num">171</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article" data-cat="悬疑">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?auto=format&fit=crop&w=700&q=80" alt="老式录音机与磁带堆叠，悬疑向 ai黄剧情 线索道具" width="700" height="438" loading="lazy">
+            <span class="tag">悬疑</span>
+          </div>
+          <div class="body">
+            <h3>《磁带里的第二面》</h3>
+            <p>翻录旧磁带时，A 面和 B 面记录的是同一天的不同时刻。ai黄剧情 让两条时间线交替推进，逐步揭开一次被刻意遗忘的承诺，结尾留下开放性悬念。</p>
+            <div class="meta">
+              <span>剧情案例 · 约 1750 字</span>
+              <div class="actions">
+                <button class="act like" type="button" data-count="112">♥ <span class="num">112</span></button>
+                <button class="act save" type="button">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p id="emptyTip" style="display:none;color:var(--muted);margin-top:1.4rem">没有找到匹配的剧情案例，请更换关键词或切换题材筛选。</p>
+    </div>
+  </section>
+
+  <!-- 创作流程 -->
+  <section id="flow" class="alt" aria-labelledby="flowTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Workflow</span>
+        <h2 id="flowTitle">四步完成一段 ai黄剧情 脚本</h2>
+        <p>从一句模糊的灵感，到可以直接演出的完整黄剧情，ai黄剧情 把创作拆成四个可回退的步骤，每一步都能看到系统的建议与依据。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>设定人物与关系</h3>
+          <p>写下主要角色的身份、性格关键词和彼此的情感现状。系统会追问一两个关键问题，例如「他们上一次见面是什么时候」，帮你补全背景。</p>
+        </article>
+        <article class="step">
+          <h3>输入情境与目标</h3>
+          <p>描述这一场戏发生的地点、时间与想要达到的情绪目的。ai黄剧情 会据此给出三套开场方案，风格从克制到浓烈不等。</p>
+        </article>
+        <article class="step">
+          <h3>生成对白与分支</h3>
+          <p>选择开场方案后，系统按段生成对白，并在每个情绪转折点提供分支选项，你可逐段确认、局部改写或重新生成。</p>
+        </article>
+        <article class="step">
+          <h3>评估与导出</h3>
+          <p>查看情绪曲线与节奏报告，调整拖沓段落，最后把黄剧情脚本连同场景清单一起导出，用于后续演出、配音或图文呈现。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景体验 -->
+  <section id="scenes" aria-labelledby="sceneTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">Scene Experience</span>
+        <h2 id="sceneTitle">ai黄剧情 适合的内容场景</h2>
+        <p>无论是短视频脚本、互动小说、舞台短剧还是播客对白，ai黄剧情 都能根据不同媒介的节奏要求调整输出形式。</p>
+      </div>
+      <div class="showcase">
+        <article class="show">
+          <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=80" alt="拍摄现场的摄影机与灯光，用于短视频黄剧情 脚本创作" width="700" height="481" loading="lazy">
+          <div class="cap">
+            <h3>短视频剧情脚本</h3>
+            <p>按 45 秒到 3 分钟的时长分段生成台词与镜头提示，每个镜头标注情绪强度，方便直接在分镜表里排布。ai黄剧情 也会给出前三秒的钩子台词备选。</p>
+          </div>
+        </article>
+        <article class="show">
+          <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=80" alt="摊开的书页与阅读灯光，对应互动小说式 ai黄剧情 创作" width="700" height="481" loading="lazy">
+          <div class="cap">
+            <h3>互动小说与分支阅读</h3>
+            <p>为每一章生成可选择的分支路径，并自动检查同一角色在不同分支中的性格一致性，避免读者在推进时感到人物突变。</p>
+          </div>
+        </article>
+        <article class="show">
+          <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=700&q=80" alt="剧场舞台上的聚光灯与幕布，对应舞台短剧黄剧情 剧本" width="700" height="481" loading="lazy">
+          <div class="cap">
+            <h3>舞台短剧与即兴</h3>
+            <p>输出带舞台指示的剧本格式，标注走位建议与停顿位置。ai黄剧情 还支持生成即兴提示卡，让演员在既定情境里自由发挥。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于 ai黄剧情 的常见问题</h2>
+        <p>以下是创作者在使用 ai黄剧情 过程中最常问到的几个问题，如果你还有其他疑问，可以通过页面底部的联系方式与我们沟通。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="qa">
+          <button type="button" aria-expanded="false">ai黄剧情 适合完全没有写作经验的人吗？</button>
+          <div class="panel"><p>适合。ai黄剧情 的流程引导会逐条提问，你只需要回答「这两个人是什么关系」「这场戏想让人感受到什么」这类具体问题，系统就能生成第一版对白。多数新手在完成三次完整练习后，基本可以独立把握节奏。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">生成的黄剧情脚本可以商用吗？</button>
+          <div class="panel"><p>原创设定下生成的剧情内容归创作者本人所有，可用于短视频、图文与线下演出等场景。如果输入了已有作品的设定，请先确认授权范围，ai黄剧情 也提供版权提示与来源标注功能。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">分支剧情会不会自相矛盾？</button>
+          <div class="panel"><p>系统会在推演分支时锁定角色核心设定与关键时间点，并在生成后进行一致性校验，把可能冲突的段落标注出来供你确认，减少前后矛盾的几率。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">可以导入我已有的角色设定吗？</button>
+          <div class="panel"><p>可以。支持粘贴文本或上传结构化的角色表，ai黄剧情 会自动识别姓名、身份、性格与关系字段，缺失的部分会以提问方式补全，不会擅自改写你的原有设定。</p></div>
+        </div>
+        <div class="qa">
+          <button type="button" aria-expanded="false">平台如何处理内容合规问题？</button>
+          <div class="panel"><p>ai黄剧情 内置分级提示与敏感内容检查，会对涉及不当描写或未成年人相关的内容进行拦截并给出修改建议。我们鼓励创作者在合理的表达边界内打磨人物关系与情绪张力。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="container">
+      <div class="cta-band">
+        <h2 id="ctaTitle">订阅 ai黄剧情 每周剧情灵感</h2>
+        <p>每周一封邮件，带来三段新鲜的黄剧情开场、两套对白写法拆解，以及创作者社区里被讨论最多的分支设计思路。</p>
+        <form class="subscribe" id="subForm" novalidate>
+          <label for="email" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input id="email" type="email" placeholder="输入你的邮箱地址" autocomplete="email">
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+        </form>
+        <p class="form-msg" id="subMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo" style="color:#fff;margin-bottom:.8rem">
+          <span class="dot">AI</span>
+          <span style="color:#fff">ai黄剧情</span>
+        </div>
+        <p>ai黄剧情 是一款面向剧情创作者的 AI 互动创作平台，聚焦人物关系、对白张力与分支推演，让每一段黄剧情脚本都能被反复推敲与演绎。</p>
+      </div>
+      <div>
+        <h4>平台功能</h4>
+        <ul>
+          <li><a href="#features">人物关系建模</a></li>
+          <li><a href="#features">对白张力生成</a></li>
+          <li><a href="#features">多分支剧情推演</a></li>
+          <li><a href="#features">节奏与情绪评估</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容频道</h4>
+        <ul>
+          <li><a href="#recipes">都市剧情案例</a></li>
+          <li><a href="#recipes">悬疑剧情案例</a></li>
+          <li><a href="#scenes">短视频脚本</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li><a href="mailto:hello@aihuangjuqing.example">hello@aihuangjuqing.example</a></li>
+          <li><a href="#flow">创作者合作</a></li>
+          <li><a href="#faq">内容规范说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ai黄剧情 · 保留所有权利</span>
+      <span>AI 互动黄剧情创作 · 剧情脚本 · 角色对白 · 分支推演</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"ai黄剧情",
+  "alternateName":"ai黄剧情 AI互动剧情创作平台",
+  "url":"https://www.aihuangjuqing.example/",
+  "description":"ai黄剧情专注AI互动黄剧情创作与体验，提供黄剧情脚本设计、角色对白生成与沉浸式分支剧情工具。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"ai黄剧情",
+    "description":"AI 驱动的互动剧情创作平台"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.aihuangjuqing.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Toast ---------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.setAttribute('aria-label','展开导航菜单');
+    }
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var links = Array.prototype.slice.call(navLinks.querySelectorAll('a'));
+  function setCurrent(){
+    var pos = window.scrollY + 140;
+    var currentId = 'top';
+    sections.forEach(function(s){
+      if(s.offsetTop <= pos) currentId = s.id;
+    });
+    links.forEach(function(a){
+      var href = a.getAttribute('href').replace('#','');
+      if(href === currentId) a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', setCurrent, {passive:true});
+  setCurrent();
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* ---------- 搜索 + 筛选 ---------- */
+  var grid = document.getElementById('articleGrid');
+  var articles = Array.prototype.slice.call(grid.querySelectorAll('.article'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filters .chip'));
+  var filterNote = document.getElementById('filterNote');
+  var emptyTip = document.getElementById('emptyTip');
+  var searchInput = document.getElementById('q');
+  var searchBtn = document.getElementById('searchBtn');
+  var activeCat = 'all';
+  var activeQuery = '';
+  var total = articles.length;
+
+  function applyFilter(){
+    var shown = 0;
+    articles.forEach(function(art){
+      var cat = art.getAttribute('data-cat');
+      var text = art.textContent.toLowerCase();
+      var catOk = (activeCat === 'all') || (cat === activeCat);
+      var qOk = !activeQuery || text.indexOf(activeQuery) > -1;
+      var ok = catOk && qOk;
+      art.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    var parts = [];
+    if(activeCat !== 'all') parts.push('题材：' + activeCat);
+    if(activeQuery) parts.push('关键词：' + activeQuery);
+    filterNote.textContent = parts.length
+      ? '已应用筛选（' + parts.join('，') + '），共找到 ' + shown + ' 个剧情案例'
+      : '当前展示全部 ' + total + ' 个剧情案例';
+    emptyTip.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeCat = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  function doSearch(){
+    activeQuery = (searchInput.value || '').trim().toLowerCase();
+    if(activeQuery){
+      toast('已按「' + searchInput.value.trim() + '」筛选剧情案例');
+      document.getElementById('recipes').scrollIntoView({behavior:'smooth', block:'start'});
+    }else{
+      toast('已清空搜索关键词');
+    }
+    applyFilter();
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  searchInput.addEventListener('input', function(){
+    activeQuery = (searchInput.value || '').trim().toLowerCase();
+    applyFilter();
+  });
+
+  /* ---------- 点赞 / 收藏 ---------- */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var numEl = btn.querySelector('.num');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var cur = parseInt(numEl.textContent, 10);
+      numEl.textContent = liked ? (cur + 1) : (base);
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      toast(liked ? '已为这段黄剧情点赞' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      toast(saved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* ---------- FAQ 手风琴 ---------- */
+  document.querySelectorAll('#faqList .qa').forEach(function(item){
+    var btn = item.querySelector('button');
+    var panel = item.querySelector('.panel');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', (!isOpen) ? 'true' : 'false');
+      panel.style.maxHeight = (!isOpen) ? (panel.scrollHeight + 8) + 'px' : '0px';
+    });
+  });
+
+  /* ---------- 订阅表单 ---------- */
+  var subForm = document.getElementById('subForm');
+  var subMsg = document.getElementById('subMsg');
+  var emailInput = document.getElementById('email');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = (emailInput.value || '').trim();
+    var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if(!valid){
+      subMsg.textContent = '请填写有效的邮箱地址，我们会把每周剧情灵感发送给你。';
+      emailInput.focus();
+      return;
+    }
+    subMsg.textContent = '订阅成功！第一封 ai黄剧情 灵感邮件将在下周一送达 ' + v;
+    emailInput.value = '';
+    toast('订阅成功，感谢关注 ai黄剧情');
+  });
+
+})();
+</script>
+</body>
+</html>
